@@ -154,6 +154,8 @@ CPI は発表日以外は前回値が残る。備考で説明する。
 
 四半期指標（`quarterly: true`、短観）もセクション7の月次表に載せる。前年比は4期前との比。前月比列は前期比（直近観測同士の比）。
 
+週次指標（`weekly: true`、シカゴ円投機筋ネット）もセクション7の月次表に載せる。前年比は52週前との比。前月比列は前週比（直近観測同士の比）。
+
 ---
 
 ## 5. 色分け
@@ -302,6 +304,7 @@ DXY `DX-Y.NYB`（must）、USD/EUR・GBP・AUD、USD/CNH（EODHD `USDCNH.FOREX`�
 | us_core_cpi_yoy | 米コアCPI 前年比 | FRED `CPILFESL` | next |
 | jp_cpi_yoy | 日CPI 前年比 | 総務省 全国総合 2025年基準 CSV。指数から前月比・前年比 | advanced |
 | jp_tankan_output_1y | 短観 販売価格見通し（1年後） | 日銀時系列API `getDataCode` DB `CO` 系列 `TK99F0000201HCQ00000`（全規模全産業・平均）。四半期 | advanced |
+| jpy_cot_nc_net | シカゴ円投機筋ネット | CFTC COTレガシー年次ZIP（`official` `cftc_cot`、CME円 097741）。Non-Commercialネット週次。欠測時は「データなし」 | advanced |
 
 拡張候補（未実装）: 欧州CPI `CP0000EZ19M086NEST`、米PPI `PPIFID`。
 

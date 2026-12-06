@@ -598,6 +598,19 @@ instruments:
     symbol: ETH-USD
     priority: next
     unit: USD
+  - id: jpy_cot_nc_net
+    section: s7
+    market: 円
+    name: シカゴ円投機筋ネット
+    provider: official
+    official_format: cftc_cot
+    official_id: COT-JPY-NC
+    official_series: "097741"
+    priority: advanced
+    unit: 枚
+    monthly: true
+    weekly: true
+    note: CFTC COTレガシー・CME円（097741）のNon-Commercialネット（Long−Short）。正が円ロング超、負が円ショート超。週次（火曜時点・金曜公表）。前月比列は前週比、前年比列は52週前比
 
   # 8.9 ETF 米国株
   - id: spy

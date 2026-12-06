@@ -11,6 +11,7 @@ from src.providers.base import ErrorCode
 from src.providers.official import (
     OfficialProvider,
     _parse_boe_iadb,
+    _parse_cftc_cot,
     _parse_boj_api,
     _parse_bundesbank_csv,
     _parse_ism_html,
@@ -121,6 +122,34 @@ def test_parse_boj_api():
     assert s is not None
     assert len(s) == 2
     assert float(s.loc["2026-06-01"]) == pytest.approx(3.7)
+
+
+def test_parse_cftc_cot_net():
+    import io
+    import zipfile
+
+    header = (
+        "As of Date in Form yyyymmdd,Market and Exchange Names,"
+        "CFTC Commodity Code,CFTC Market Code,CFTC Region Code,CFTC Exchange Code,"
+        "Open Interest (All),Noncommercial Positions-Long (All),"
+        "Noncommercial Positions-Short (All),Noncommercial Positions-Spreading (All)\n"
+    )
+    rows = (
+        "2026-08-04,JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE,097741,097741,CME,CME,"
+        "100,60000,90000,5000\n"
+        "2026-08-11,JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE,097741,097741,CME,CME,"
+        "100,70000,90000,5000\n"
+        "2026-08-11,EURO FX - CHICAGO MERCANTILE EXCHANGE,098662,098662,CME,CME,"
+        "100,1,2,3\n"
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("FinFut26.txt", (header + rows).encode("utf-8"))
+    s = _parse_cftc_cot(buf.getvalue(), "097741")
+    assert s is not None
+    assert len(s) == 2
+    assert float(s.loc["2026-08-04"]) == pytest.approx(-30000.0)
+    assert float(s.loc["2026-08-11"]) == pytest.approx(-20000.0)
 
 
 def test_official_provider_no_format():
