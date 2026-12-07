@@ -2,7 +2,7 @@
 
 > 目的：ETF購入のタイミング・銘柄選定のため、マクロ環境と各市場の動向を一目で把握する。
 > 公開：GitHub Pages（閲覧制限なし。想定閲覧者は本人のみ）。
-> 更新：GitHub Actions で自動。
+> 更新：Oracle Cloud VM の cron で自動（JST 6:30 月–土・20:00 月–金）。
 > **指標の単一の真実は `config/instruments.yaml`。本文書は現行の振る舞いを固定する。**
 > `spec_v2.md`（欠測埋め）と `spec_cpi.md`（月次 CPI）は本ファイルに統合した。
 
@@ -14,7 +14,7 @@
 
 - 静的サイトとして GitHub Pages でダッシュボードを出す。
 - 認証・IP制限・非公開化はしない。
-- 平日1日1回、米国クローズ後の終値ベースで指標を更新する。
+- 1日2回、JST 6:30 月–土（米国クローズ後）と 20:00 月–金（アジア全市場クローズ後）に終値ベースで指標を更新する。
 - セクション 1〜6 を日次5指標の表として載せる。
 - セクション 7「マクロ指標（月次）」に米失業率・ISM製造業 PMI・CPI・日銀短観の企業物価見通しを載せる（最新値 / 前月比 / 前年比 / 発表日）。
 - 優先度は行バッジ（`must` / `next` / `advanced`）。折りたたみ・タブにしない。
@@ -46,7 +46,7 @@
 ## 2. システム構成
 
 ```
-GitHub Actions (平日 21:30 UTC + 手動)
+Oracle Cloud VM の cron（JST 6:30 月-土・20:00 月-金。手動再実行は GitHub Actions の workflow_dispatch）
   → python -m src.update
   → docs/data/latest.json を上書き
   → main へ commit & push（[skip ci]）
@@ -99,7 +99,8 @@ Pages 用デプロイ Action は使わない。`GITHUB_TOKEN` に `contents: wri
 
 ### 3.2 スケジュール
 
-- cron: `30 21 * * 1-5`（UTC）
+- cron（Oracle Cloud VM、JST）: `30 6 * * 1-6` と `0 20 * * 1-5`
+- GitHub Actions は `workflow_dispatch` のみ（VM 停止時の再実行用）
 - `workflow_dispatch` あり
 - コミットメッセージに `[skip ci]`
 - 履歴窓の目安は約2年（EODHD は約1年）
@@ -325,5 +326,5 @@ DXY `DX-Y.NYB`（must）、USD/EUR・GBP・AUD、USD/CNH（EODHD `USDCNH.FOREX`�
 - FRED キーありなら米失業率・米CPI・米コアCPI・TIPS・HY-OAS が `ok`。ISM製造業 PMI は公式HTMLが取れれば `ok`。
 - missing 行が表から消えない。FRA-OIS 行は存在しない。
 - 認証画面がない。
-- Actions に平日 cron と `workflow_dispatch` がある。
+- GitHub Actions に `workflow_dispatch` がある。定期実行は Oracle Cloud VM の cron（JST 6:30 月-土・20:00 月-金）。
 - `pytest -q` が全件成功する。

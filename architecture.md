@@ -5,7 +5,7 @@
 This is a static dashboard site for macro / ETF investment decisions. It fetches end-of-day market data from Yahoo Finance (primary), FRED (fallback / special series), and EODHD (symbols Yahoo does not serve daily), computes five metrics per instrument, and renders a single HTML page.
 
 ```
-GitHub Actions (weekdays 21:30 UTC + manual)
+Oracle Cloud VM cron (JST 6:30 Mon-Sat + 20:00 Mon-Fri; manual rerun via GitHub Actions workflow_dispatch)
   → python -m src.update
   → docs/data/latest.json
   → commit & push to main [skip ci]
