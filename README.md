@@ -29,7 +29,7 @@ pytest -q
 
 定期更新は Oracle Cloud VM（VM.Standard.E2.1.Micro）の cron が JST 6:30 月–土（米国終値確定直後）と 20:00 月–金（アジア全市場終値確定直後）の1日2回 `run_update.sh` を実行し、`latest.json` を `[skip ci]` 付きで `main` に push します。GitHub Actions（`.github/workflows/update.yml`）は手動 `workflow_dispatch` のみ（Oracle VM 停止時の再実行用）。
 
-TIPS 10年・HY-OAS・MOVE・先進国 10 年・**米CPI（月次）**のフォールバックには [FRED](https://fred.stlouisfed.org/) を使います。日本 CPI は総務省統計局の全国総合（2025年基準 CSV）を一次ソースにします。日本・独・英の 10 年利回りは財務省・Bundesbank・英蘭銀行の日次 CSV を一次ソースにし、欠測時だけ FRED OECD へ落とします。CSI 300・VN-Index・USD/CNH は Yahoo が日次履歴を返さないため [EODHD](https://eodhd.com/) から約1年分を取ります。ローカルは `.env` に `FRED_API_KEY` と `EODHD_API_KEY`（git 対象外）。Actions は同名のリポジトリ secret を渡します。未設定でもジョブは成功し、依存行だけ「データなし」になります。キーを JSON やログに出しません。
+TIPS 10年・HY-OAS・MOVE・先進国 10 年・**米CPI（月次）**のフォールバックには [FRED](https://fred.stlouisfed.org/) を使います。日本 CPI は総務省統計局の全国総合（2025年基準 CSV）を一次ソースにします。日本・独・英の 10 年利回りは財務省・Bundesbank・英蘭銀行の日次 CSV を一次ソースにし、欠測時だけ FRED OECD へ落とします。CSI 300・VN-Index・USD/CNH は Yahoo が日次履歴を返さないため [EODHD](https://eodhd.com/) から約1年分を取ります。TOPIX・MSCI EM・ハンセンテックも Yahoo の指数シンボルが取得できないため EODHD の真指数（`TOPX.INDX` 等）を優先し、欠測時だけ Yahoo 経由の ETF 代用（1308.T・EEM・3032.HK）に落とします（代用時の水準は指数と異なります）。ローカルは `.env` に `FRED_API_KEY` と `EODHD_API_KEY`（git 対象外）。Actions は同名のリポジトリ secret を渡します。未設定でもジョブは成功し、依存行だけ「データなし」になります。キーを JSON やログに出しません。
 
 欠測しても表の行は残し「データなし」と出します。クレジットスプレッドは HY-OAS（FRED）を出します。FRA-OIS は無料ソースに安定シリーズがないため載せていません。CPI・米失業率・ISM製造業 PMI・日銀短観の販売価格見通しなどのマクロ指標は「7 マクロ指標（月次）」セクションに表示し、前月比・前年比を出します。
 

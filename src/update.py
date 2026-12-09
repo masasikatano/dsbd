@@ -136,6 +136,16 @@ def _apply_fallback(
                 ):
                     return fred_result
 
+    # EODHD failure may fall back to Yahoo when a Yahoo symbol is configured.
+    # (e.g. an index symbol EODHD does not carry falls back to its Yahoo
+    # symbol chain, which may itself resolve to an ETF proxy.)
+    if provider_name == "eodhd" and not result.is_ok() and inst.get("symbol"):
+        yahoo_provider = registry.get("yahoo")
+        if yahoo_provider is not None:
+            yahoo_result = yahoo_provider.fetch(inst)
+            if yahoo_result.is_ok():
+                return yahoo_result
+
     # FRED failure may fall back to Yahoo when a Yahoo symbol is configured.
     if provider_name == "fred" and not result.is_ok() and inst.get("symbol"):
         yahoo_provider = registry.get("yahoo")
@@ -180,7 +190,7 @@ def _warm_yahoo_cache(instruments: list[dict], registry: dict[str, Provider]) ->
     symbols: list[str] = []
     for inst in instruments:
         provider = inst.get("provider") or "yahoo"
-        if provider == "yahoo" or (provider == "fred" and inst.get("symbol")):
+        if provider == "yahoo" or (provider in {"fred", "eodhd"} and inst.get("symbol")):
             sym = inst.get("symbol")
             if sym:
                 symbols.append(sym)

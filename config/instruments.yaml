@@ -54,11 +54,13 @@ instruments:
     section: s1_1
     market: 日本
     name: TOPIX
+    provider: eodhd
+    eodhd_symbol: "TOPX.INDX"
     symbol: "^TOPX"
     symbol_fallbacks: ["1308.T", "1306.T"]
     priority: must
     unit: 指数
-    note: 指数欠測時は 1308（TOPIX ETF）で代用、1308 も欠測時は 1306 で代用
+    note: EODHD 真指数を優先（約1年分）。欠測時は Yahoo 経由で 1308（TOPIX ETF）→1306 で代用（代用時の水準は指数と異なる）
   - id: stoxx600
     section: s1_1
     market: 欧州
@@ -122,11 +124,13 @@ instruments:
     section: s1_2
     market: グローバル
     name: MSCI EM
+    provider: eodhd
+    eodhd_symbol: "MSCIEM.INDX"
     symbol: "^MSCIEF"
     symbol_fallbacks: ["EEM"]
     priority: advanced
     unit: 指数
-    note: 指数欠測時は EEM で代用
+    note: EODHD 真指数を優先（約1年分）。欠測時は Yahoo 経由で EEM で代用（代用時の水準は指数と異なる）
   - id: nifty50
     section: s1_2
     market: インド
@@ -162,11 +166,13 @@ instruments:
     section: s1_2
     market: 中国・香港
     name: ハンセンテック
+    provider: eodhd
+    eodhd_symbol: "HSTECH.INDX"
     symbol: "^HSTECH"
     symbol_fallbacks: ["HSTECH.HI", "3032.HK"]
     priority: advanced
     unit: 指数
-    note: 指数欠測時は 3032.HK で代用
+    note: EODHD 真指数を優先（約1年分）。欠測時は Yahoo 経由で 3032.HK で代用（代用時の水準は指数と異なる）
   - id: bovespa
     section: s1_2
     market: ブラジル

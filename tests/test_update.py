@@ -115,6 +115,24 @@ def test_fetch_instrument_yahoo_to_fred_fallback():
     assert item["resolved_symbol"] == "DGS10"
 
 
+def test_fetch_instrument_eodhd_to_yahoo_fallback():
+    eodhd = FakeProvider(FetchResult(ErrorCode.NO_DATA, error="eodhd_no_data"))
+    s = _series([3892.88, 3893.24])
+    yahoo = FakeProvider(FetchResult(ErrorCode.OK, s, resolved_symbol="1308.T"))
+    registry = {"eodhd": eodhd, "yahoo": yahoo}
+    inst = {
+        "id": "topix",
+        "name": "TOPIX",
+        "provider": "eodhd",
+        "eodhd_symbol": "TOPX.INDX",
+        "symbol": "^TOPX",
+        "symbol_fallbacks": ["1308.T", "1306.T"],
+    }
+    item, series = fetch_instrument(inst, registry)
+    assert item["status"] == "ok"
+    assert item["resolved_symbol"] == "1308.T"
+
+
 class RecordingProvider:
     name = "recording"
 
