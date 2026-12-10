@@ -125,7 +125,7 @@ instruments:
     market: グローバル
     name: MSCI EM
     provider: eodhd
-    eodhd_symbol: "MSCIEM.INDX"
+    eodhd_symbol: "MXEF.INDX"
     symbol: "^MSCIEF"
     symbol_fallbacks: ["EEM"]
     priority: advanced
