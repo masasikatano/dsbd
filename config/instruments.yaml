@@ -120,17 +120,18 @@ instruments:
     unit: 指数
 
   # 8.2 新興国
+  # MSCI EM は EODHD の INDX 一覧（1,649件、2026-12-10確認）に真指数が無いため
+  # EEM（MSCI EM連動ETF）代用で確定。水準はETF価格、%指標は整合する。
   - id: msci_em
     section: s1_2
     market: グローバル
     name: MSCI EM
-    provider: eodhd
-    eodhd_symbol: "MXEF.INDX"
+    provider: yahoo
     symbol: "^MSCIEF"
     symbol_fallbacks: ["EEM"]
     priority: advanced
     unit: 指数
-    note: EODHD 真指数を優先（約1年分）。欠測時は Yahoo 経由で EEM で代用（代用時の水準は指数と異なる）
+    note: EODHD に MSCI EM 真指数が無いため EEM（MSCI EM連動ETF）で代用（水準はETF価格、%指標は整合）
   - id: nifty50
     section: s1_2
     market: インド
