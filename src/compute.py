@@ -22,6 +22,35 @@ def maybe_scale_series(series: pd.Series, scale_if_gt: float | None) -> pd.Serie
     return series
 
 
+def _drop_discontinuity_pairs(log_rets: pd.Series) -> pd.Series:
+    """Drop split-like discontinuity pairs from log returns.
+
+    Yahoo history occasionally contains a two-point glitch (e.g. 1629.T
+    2026-03-30/04-01, 1321.T 2026-10-05/07): the price collapses by ~99%
+    for one day and jumps back the next, restoring the level. The pair of
+    huge opposite log returns destroys the volatility estimate, so drop
+    adjacent pairs where the first move exceeds 2x (or below 0.5x) and the
+    two moves roughly cancel. An isolated move beyond 10x is likewise a
+    data error for every instrument tracked here and is dropped too.
+    Genuine extremes (VIX, natural gas) stay well inside these bounds.
+    """
+    if len(log_rets) < 2:
+        return log_rets
+    vals = log_rets.to_numpy(dtype=float)
+    keep = [True] * len(vals)
+    big = math.log(2.0)
+    i = 0
+    while i < len(vals):
+        if abs(vals[i]) > big and i + 1 < len(vals) and abs(vals[i] + vals[i + 1]) < 0.35:
+            keep[i] = keep[i + 1] = False
+            i += 2
+            continue
+        if abs(vals[i]) >= math.log(10.0):
+            keep[i] = False
+        i += 1
+    return log_rets[keep]
+
+
 def metrics(series: pd.Series) -> dict:
     s = series.dropna().astype(float)
     out = {
@@ -62,7 +91,7 @@ def metrics(series: pd.Series) -> dict:
     if len(s) >= 60:
         rets = (s / s.shift(1)).dropna()
         rets = rets[rets > 0]
-        log_rets = rets.map(math.log)
+        log_rets = _drop_discontinuity_pairs(rets.map(math.log))
         window = log_rets.iloc[-252:] if len(log_rets) >= 252 else log_rets
         if len(window) >= 20:
             std = float(window.std(ddof=1))

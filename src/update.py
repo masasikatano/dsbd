@@ -99,6 +99,10 @@ def ok_from_series(inst: dict, series: pd.Series) -> tuple[dict, pd.Series]:
         m = monthly_metrics(series, periods_per_year=periods)
     else:
         m = metrics(series)
+        if inst.get("unit") == "パーセントポイント":
+            # A spread level (e.g. 2s10s) has no meaningful % log-return
+            # volatility; the value explodes as the level approaches zero.
+            m["vol_1y_pct"] = None
     item = base_item(inst)
     item.update({"status": "ok", **m, "history": history_points(series, years=inst.get("history_years"))})
     return item, series

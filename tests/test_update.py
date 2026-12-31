@@ -371,3 +371,16 @@ def test_ok_from_series_daily():
     assert item["status"] == "ok"
     assert "chg_1d_pct" in item
     assert "mom_pct" not in item
+
+
+def test_ok_from_series_spread_hides_volatility():
+    # Percentage-point spreads (2s10s etc.) have no meaningful % vol.
+    values = [0.30 + 0.01 * (i % 5) for i in range(260)]
+    inst = {"id": "us_2s10s", "name": "2s10s", "unit": "パーセントポイント"}
+    item, _ = ok_from_series(inst, _series(values))
+    assert item["status"] == "ok"
+    assert item["vol_1y_pct"] is None
+
+    inst_etf = {"id": "spy", "name": "S&P 500", "unit": "ETF"}
+    item_etf, _ = ok_from_series(inst_etf, _series([100.0 + i * 0.1 for i in range(260)]))
+    assert item_etf["vol_1y_pct"] is not None

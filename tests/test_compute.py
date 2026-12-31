@@ -90,6 +90,32 @@ def test_metrics_volatility():
     assert m["vol_1y_pct"] > 0
 
 
+def test_metrics_volatility_excludes_split_discontinuity():
+    # 1629.T / 1321.T style glitch: -99% one day, back to level the next.
+    values = [100.0]
+    for i in range(252):
+        values.append(values[-1] * (1.01 if i % 2 == 0 else 0.995))
+    clean = metrics(_series(values, start="2025-01-01"))["vol_1y_pct"]
+    glitched = list(values)
+    glitched[150] = values[150] * 0.002
+    m = metrics(_series(glitched, start="2025-01-01"))
+    assert m["vol_1y_pct"] is not None
+    assert m["vol_1y_pct"] == pytest.approx(clean, rel=0.05)
+
+
+def test_metrics_volatility_keeps_genuine_jump():
+    # A VIX-like +65% day is genuine and must stay in the estimate.
+    values = [100.0]
+    for i in range(252):
+        values.append(values[-1] * (1.01 if i % 2 == 0 else 0.995))
+    clean = metrics(_series(values, start="2025-01-01"))["vol_1y_pct"]
+    jumped = list(values)
+    for i in range(150, len(jumped)):
+        jumped[i] *= 1.65
+    m = metrics(_series(jumped, start="2025-01-01"))
+    assert m["vol_1y_pct"] > clean * 1.5
+
+
 def test_spread_with_none():
     assert spread(1.0, None) is None
     assert spread(None, 1.0) is None
