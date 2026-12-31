@@ -235,7 +235,11 @@ SENSEX は出さない。
 
 XLK, XLF, XLE, XLV, XLP, XLU, XLRE, XLB, XLI, XLC, XLY。
 
-### 8.4 先進国金利（2-1）
+### 8.4 日本セクター（1-4）priority: next
+
+NEXT FUNDS TOPIX-17 ETF（1617〜1633）全17件。Yahoo `.T`、分配金調整済み終値。流動性は米国セクターより薄く（売買代金は大半で1,000万〜5,000万円/日）、観測用途。銀行の投資候補は1615（TOPIX銀行）。
+
+### 8.5 先進国金利（2-1）
 
 | id | 内容 | 取得 | priority |
 |----|------|------|----------|
@@ -249,7 +253,7 @@ XLK, XLF, XLE, XLV, XLP, XLU, XLRE, XLB, XLI, XLC, XLY。
 
 OECD フォールバックが月次でも `ok` にしてよい。計算不能な日次セルは「—」。
 
-### 8.5 イールドカーブ・スプレッド（2-2）
+### 8.6 イールドカーブ・スプレッド（2-2）
 
 | id | 内容 | provider | priority |
 |----|------|----------|----------|
@@ -257,15 +261,15 @@ OECD フォールバックが月次でも `ok` にしてよい。計算不能な
 | us_10s30s | 米30年 − 米10年 | derived | advanced |
 | hy_oas | HY-OAS | FRED `BAMLH0A0HYM2`（単位 bp。HYG 代用しない） | next |
 
-### 8.6 インフレ・商品（3）
+### 8.7 インフレ・商品（3）
 
 WTI `CL=F`、Brent `BZ=F`、天然ガス `NG=F`、金 `GC=F`、銀 `SI=F`、銅 `HG=F`、鉄鉱石 `TIO=F`、大豆 `ZS=F`、小麦 `ZW=F`、トウモロコシ `ZC=F`。
 
-### 8.7 為替（4）
+### 8.8 為替（4）
 
 DXY `DX-Y.NYB`（must）、USD/EUR・GBP・AUD、USD/CNH（EODHD `USDCNH.FOREX`）、USD/CNY、USD/JPY（must）、EUR/JPY、CHF/JPY、USD/INR・BRL・KRW・TWD。
 
-### 8.8 センチメント（5）
+### 8.9 センチメント（5）
 
 | id | 指標 | 取得 | priority |
 |----|------|------|----------|
@@ -275,9 +279,9 @@ DXY `DX-Y.NYB`（must）、USD/EUR・GBP・AUD、USD/CNH（EODHD `USDCNH.FOREX`�
 | btc | BTC | `BTC-USD` | next |
 | eth | ETH | `ETH-USD` | next |
 
-### 8.9 主要ETF（6）priority: next
+### 8.10 主要ETF（6）priority: next
 
-米上場は取得。日本は次の2行だけ Yahoo `.T`。その他の日本コードは `listed_also` 併記のみ。JPX日経400は出さない。指数と ETF は別 id で二重表示してよい。
+米上場は取得。主要ETFの日本は次の2行だけ Yahoo `.T`（日本セクターは8.4）。その他の日本コードは `listed_also` 併記のみ。JPX日経400は出さない。指数と ETF は別 id で二重表示してよい。
 
 | 対象 | symbol | 併記 |
 |------|--------|------|
@@ -293,7 +297,7 @@ DXY `DX-Y.NYB`（must）、USD/EUR・GBP・AUD、USD/CNH（EODHD `USDCNH.FOREX`�
 | ACWI / EAFE | ACWI, EFA | EFA に VEA |
 | 米国債20年超 / 7-10年 / 1-3年 / HY / IG | TLT, IEF, SHY, HYG, LQD | HYG に JNK |
 
-### 8.10 マクロ指標（月次）（7）
+### 8.11 マクロ指標（月次）（7）
 
 日次セクションと分離。
 

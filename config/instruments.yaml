@@ -5,6 +5,8 @@ sections:
     title: "1-2 新興国株価指数"
   - id: s1_3
     title: "1-3 米国セクター"
+  - id: s1_4
+    title: "1-4 日本セクター"
   - id: s2_1
     title: "2-1 先進国金利"
   - id: s2_2
@@ -205,7 +207,7 @@ instruments:
     priority: advanced
     unit: 指数
 
-  # 8.3 セクター
+  # 8.3 米国セクター
   - id: xlk
     section: s1_3
     market: 米国
@@ -284,7 +286,129 @@ instruments:
     priority: next
     unit: ETF
 
-  # 8.4 金利
+  # 8.4 日本セクター（TOPIX-17）
+  - id: topix17_foods
+    section: s1_4
+    market: 日本
+    name: 食品
+    symbol: "1617.T"
+    priority: next
+    unit: ETF
+  - id: topix17_energy_resources
+    section: s1_4
+    market: 日本
+    name: エネルギー資源
+    symbol: "1618.T"
+    priority: next
+    unit: ETF
+  - id: topix17_construction_materials
+    section: s1_4
+    market: 日本
+    name: 建設・資材
+    symbol: "1619.T"
+    priority: next
+    unit: ETF
+  - id: topix17_raw_materials_chemicals
+    section: s1_4
+    market: 日本
+    name: 素材・化学
+    symbol: "1620.T"
+    priority: next
+    unit: ETF
+  - id: topix17_pharmaceuticals
+    section: s1_4
+    market: 日本
+    name: 医薬品
+    symbol: "1621.T"
+    priority: next
+    unit: ETF
+  - id: topix17_automobiles
+    section: s1_4
+    market: 日本
+    name: 自動車・輸送機
+    symbol: "1622.T"
+    priority: next
+    unit: ETF
+  - id: topix17_steel_nonferrous
+    section: s1_4
+    market: 日本
+    name: 鉄鋼・非鉄
+    symbol: "1623.T"
+    priority: next
+    unit: ETF
+  - id: topix17_machinery
+    section: s1_4
+    market: 日本
+    name: 機械
+    symbol: "1624.T"
+    priority: next
+    unit: ETF
+  - id: topix17_electric_precision
+    section: s1_4
+    market: 日本
+    name: 電機・精密
+    symbol: "1625.T"
+    priority: next
+    unit: ETF
+  - id: topix17_it_services
+    section: s1_4
+    market: 日本
+    name: 情報通信・サービスその他
+    symbol: "1626.T"
+    priority: next
+    unit: ETF
+  - id: topix17_electric_power_gas
+    section: s1_4
+    market: 日本
+    name: 電力・ガス
+    symbol: "1627.T"
+    priority: next
+    unit: ETF
+  - id: topix17_transportation_logistics
+    section: s1_4
+    market: 日本
+    name: 運輸・物流
+    symbol: "1628.T"
+    priority: next
+    unit: ETF
+  - id: topix17_commercial_wholesale
+    section: s1_4
+    market: 日本
+    name: 商社・卸売
+    symbol: "1629.T"
+    priority: next
+    unit: ETF
+  - id: topix17_retail
+    section: s1_4
+    market: 日本
+    name: 小売
+    symbol: "1630.T"
+    priority: next
+    unit: ETF
+  - id: topix17_banks
+    section: s1_4
+    market: 日本
+    name: 銀行
+    symbol: "1631.T"
+    priority: next
+    unit: ETF
+    note: 投資候補は1615（TOPIX銀行）。売買代金が桁違いに大きい
+  - id: topix17_financials_ex_banks
+    section: s1_4
+    market: 日本
+    name: 金融（除く銀行）
+    symbol: "1632.T"
+    priority: next
+    unit: ETF
+  - id: topix17_real_estate
+    section: s1_4
+    market: 日本
+    name: 不動産
+    symbol: "1633.T"
+    priority: next
+    unit: ETF
+
+  # 8.5 金利
   - id: us_2y
     section: s2_1
     market: 米国
@@ -365,7 +489,7 @@ instruments:
     unit: 利回り％
     note: 英蘭銀行 IUDMNPY（10年名目パー利回り・日次）。欠測または古い場合は FRED OECD 長期金利へフォールバック
 
-  # 8.5 カーブ
+  # 8.6 カーブ
   - id: us_2s10s
     section: s2_2
     market: 米国
@@ -396,7 +520,7 @@ instruments:
     note: FRED BAMLH0A0HYM2
     thresholds: {wider_is_red: true}
 
-  # 8.6 商品
+  # 8.7 商品
   - id: wti
     section: s3
     market: エネルギー
@@ -468,7 +592,7 @@ instruments:
     priority: advanced
     unit: USD
 
-  # 8.7 為替
+  # 8.8 為替
   - id: dxy
     section: s4
     market: ドル
@@ -564,7 +688,7 @@ instruments:
     priority: advanced
     unit: レート
 
-  # 8.8 センチメント
+  # 8.9 センチメント
   - id: vix
     section: s5
     market: 米国
@@ -620,7 +744,7 @@ instruments:
     weekly: true
     note: CFTC COTレガシー・CME円（097741）のNon-Commercialネット（Long−Short）。正が円ロング超、負が円ショート超。週次（火曜時点・金曜公表）。前月比列は前週比、前年比列は52週前比
 
-  # 8.9 ETF 米国株
+  # 8.10 ETF 米国株
   - id: spy
     section: s6
     market: 米国株式
@@ -820,7 +944,7 @@ instruments:
     priority: next
     unit: ETF
 
-  # 8.10 マクロ指標（月次）
+  # 8.11 マクロ指標（月次）
   - id: us_unrate
     section: s7
     market: 米国
