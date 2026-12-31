@@ -54,6 +54,7 @@ instruments:
     section: s1_1
     market: 日本
     name: TOPIX
+    proxy: true
     symbol: "^TOPX"
     symbol_fallbacks: ["1308.T", "1306.T"]
     priority: must
@@ -124,6 +125,7 @@ instruments:
     section: s1_2
     market: グローバル
     name: MSCI EM
+    proxy: true
     provider: yahoo
     symbol: "^MSCIEF"
     symbol_fallbacks: ["EEM"]
@@ -148,6 +150,7 @@ instruments:
     section: s1_2
     market: 中国・本土
     name: CSI 300
+    proxy: true
     symbol: "510300.SS"
     symbol_fallbacks: ["159919.SZ", "000300.SS"]
     priority: advanced
@@ -164,6 +167,7 @@ instruments:
     section: s1_2
     market: 中国・香港
     name: ハンセンテック
+    proxy: true
     symbol: "3032.HK"
     symbol_fallbacks: ["3067.HK", "^HSTECH", "HSTECH.HI"]
     priority: advanced
@@ -187,6 +191,7 @@ instruments:
     section: s1_2
     market: ベトナム
     name: VN-Index
+    proxy: true
     symbol: "E1VFVN30.VN"
     symbol_fallbacks: ["VNM", "^VNINDEX.VN"]
     priority: advanced

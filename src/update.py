@@ -79,6 +79,7 @@ def base_item(inst: dict) -> dict:
         "monthly": bool(inst.get("monthly")),
         "quarterly": bool(inst.get("quarterly")),
         "weekly": bool(inst.get("weekly")),
+        "proxy": bool(inst.get("proxy")),
     }
 
 

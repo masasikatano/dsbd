@@ -27,6 +27,12 @@ function shortHistoryClass(item) {
   return isShortHistory(item) ? " short-history" : "";
 }
 
+// ETF proxy for an index that cannot be fetched directly: the level is the
+// ETF price, not the index level.
+function proxyBadge(item) {
+  return item && item.proxy ? ' <span class="badge proxy">代用</span>' : "";
+}
+
 function vixClass(last) {
   if (last == null) return "";
   if (last < 20) return "";

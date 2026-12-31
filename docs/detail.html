@@ -52,6 +52,7 @@
     .must { background: var(--must); }
     .next { background: var(--next); }
     .advanced { background: var(--adv); }
+    .badge.proxy { background: transparent; border: 1px solid var(--yellow); color: var(--yellow); }
     main {
       padding: 1.2rem 1.2rem 3rem;
       max-width: 960px;
@@ -147,7 +148,7 @@
       const pri = item.priority || "next";
       const badge = `<span class="badge ${pri}">${PRI[pri] || pri}</span>`;
       const statusText = item.status === "ok" ? "ok" : `missing（${item.error || "データなし"}）`;
-      subtitle.innerHTML = `${badge}${item.market || ""} · ${item.ticker || ""} · ${item.unit || ""} · 最終日付 ${item.last_date || "—"} · status ${statusText}`;
+      subtitle.innerHTML = `${badge}${proxyBadge(item)} ${item.market || ""} · ${item.ticker || ""} · ${item.unit || ""} · 最終日付 ${item.last_date || "—"} · status ${statusText}`;
 
       const miss = item.status !== "ok";
       const lastCls = lastClass(item);
