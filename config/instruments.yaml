@@ -60,7 +60,7 @@ instruments:
     symbol_fallbacks: ["1308.T", "1306.T"]
     priority: must
     unit: 指数
-    note: EODHD 真指数を優先（約1年分）。欠測時は Yahoo 経由で 1308（TOPIX ETF）→1306 で代用（代用時の水準は指数と異なる）
+    note: EODHD 真指数を優先（約2年分）。欠測時は Yahoo 経由で 1308（TOPIX ETF）→1306 で代用（代用時の水準は指数と異なる）
   - id: stoxx600
     section: s1_1
     market: 欧州
@@ -155,7 +155,7 @@ instruments:
     symbol: "000300.SS"
     priority: advanced
     unit: 指数
-    note: EODHD 約1年分（Yahoo は日次履歴なし）
+    note: EODHD 約2年分（Yahoo は日次履歴なし）
   - id: hsi
     section: s1_2
     market: 中国・香港
@@ -173,7 +173,7 @@ instruments:
     symbol_fallbacks: ["HSTECH.HI", "3032.HK"]
     priority: advanced
     unit: 指数
-    note: EODHD 真指数を優先（約1年分）。欠測時は Yahoo 経由で 3032.HK で代用（代用時の水準は指数と異なる）
+    note: EODHD 真指数を優先（約2年分）。欠測時は Yahoo 経由で 3032.HK で代用（代用時の水準は指数と異なる）
   - id: bovespa
     section: s1_2
     market: ブラジル
@@ -197,7 +197,7 @@ instruments:
     symbol: "^VNINDEX.VN"
     priority: advanced
     unit: 指数
-    note: EODHD 約1年分（Yahoo は日次履歴なし）
+    note: EODHD 約2年分（Yahoo は日次履歴なし）
   - id: jci
     section: s1_2
     market: インドネシア
@@ -505,7 +505,7 @@ instruments:
     symbol: "CNH=X"
     priority: advanced
     unit: レート
-    note: EODHD 約1年分（Yahoo は日次履歴なし）
+    note: EODHD 約2年分（Yahoo は日次履歴なし）
   - id: usdcny
     section: s4
     market: 新興

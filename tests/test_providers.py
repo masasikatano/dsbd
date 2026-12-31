@@ -66,6 +66,22 @@ def test_eodhd_provider_no_key():
     assert result.error == "eodhd_no_key"
 
 
+def test_eodhd_fetch_series_requests_two_years():
+    from datetime import date, timedelta
+    from urllib.parse import parse_qs, urlparse
+
+    payload = [{"date": "2026-12-30", "adjusted_close": 3981.45}]
+    with patch.dict(os.environ, {"EODHD_API_KEY": "test_key"}):
+        with patch("src.providers.eodhd._get_json", return_value=payload) as mock_get:
+            from src.providers.eodhd import _fetch_series
+
+            s = _fetch_series("TOPX.INDX")
+    assert s is not None
+    url = mock_get.call_args.args[0]
+    from_date = parse_qs(urlparse(url).query)["from"][0]
+    assert from_date == (date.today() - timedelta(days=365 * 2 + 7)).isoformat()
+
+
 def test_closes_extracts_close_column():
     hist = pd.DataFrame({"Close": [1.0, 2.0, 3.0]}, index=pd.date_range("2026-01-01", periods=3))
     s = _closes(hist)
