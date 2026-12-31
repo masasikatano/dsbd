@@ -106,6 +106,14 @@ def test_history_points_limits_output():
     assert len(hist["v"]) == 10
 
 
+def test_history_points_trims_to_years():
+    s = _series(list(range(365 * 5)), start="2022-01-01")
+    hist = history_points(s, years=2)
+    assert hist["t"][0] >= "2024-11-01"
+    assert hist["t"][-1] == s.index[-1].strftime("%Y-%m-%d")
+    assert len(hist["t"]) == 90
+
+
 def test_history_points_empty():
     s = pd.Series([], dtype=float)
     hist = history_points(s)

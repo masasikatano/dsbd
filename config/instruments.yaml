@@ -327,9 +327,10 @@ instruments:
       - https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv
     fred_series: IRLTLT01JPM156N
     stale_after_days: 7
+    history_years: 2
     priority: advanced
     unit: 利回り％
-    note: 財務省 国債金利情報（日次・10年）。欠測または stale_after_days より古い場合は FRED OECD 長期金利へフォールバック
+    note: 財務省 国債金利情報（日次・10年）。グラフ履歴は直近約2年。欠測または stale_after_days より古い場合は FRED OECD 長期金利へフォールバック
   - id: de_10y
     section: s2_1
     market: ドイツ
@@ -341,9 +342,10 @@ instruments:
       - https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.ZAR.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?format=csv&lang=en
     fred_series: IRLTLT01DEM156N
     stale_after_days: 7
+    history_years: 2
     priority: advanced
     unit: 利回り％
-    note: ドイツ連邦銀行 残存10年利回り（日次）。欠測または古い場合は FRED OECD 長期金利へフォールバック
+    note: ドイツ連邦銀行 残存10年利回り（日次）。グラフ履歴は直近約2年。欠測または古い場合は FRED OECD 長期金利へフォールバック
   - id: uk_10y
     section: s2_1
     market: 英国

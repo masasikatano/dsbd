@@ -108,10 +108,16 @@ def spread(a: float | None, b: float | None) -> float | None:
     return a - b
 
 
-def history_points(series: pd.Series, max_points: int = 90) -> dict:
+def history_points(series: pd.Series, max_points: int = 90, years: float | None = None) -> dict:
     s = series.dropna().astype(float)
     if s.empty:
         return {"t": [], "v": []}
+    if years:
+        # Trim to roughly the last `years` years (matching the Yahoo fetch
+        # window) so long official series (e.g. JGB/Bund yields since the
+        # 1980s/1990s) render at the same density as other daily items.
+        cutoff = s.index.max() - pd.Timedelta(days=int(365 * years) + 30)
+        s = s[s.index >= cutoff]
     if len(s) > max_points:
         step = (len(s) - 1) / (max_points - 1)
         idx = [int(round(i * step)) for i in range(max_points)]

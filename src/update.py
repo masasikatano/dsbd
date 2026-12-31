@@ -99,7 +99,7 @@ def ok_from_series(inst: dict, series: pd.Series) -> tuple[dict, pd.Series]:
     else:
         m = metrics(series)
     item = base_item(inst)
-    item.update({"status": "ok", **m, "history": history_points(series)})
+    item.update({"status": "ok", **m, "history": history_points(series, years=inst.get("history_years"))})
     return item, series
 
 
