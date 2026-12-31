@@ -103,7 +103,7 @@ Pages 用デプロイ Action は使わない。`GITHUB_TOKEN` に `contents: wri
 - GitHub Actions は `workflow_dispatch` のみ（VM 停止時の再実行用）
 - `workflow_dispatch` あり
 - コミットメッセージに `[skip ci]`
-- 履歴窓の目安は約2年（EODHD も約2年）
+- 履歴窓の目安は約2年（EODHD は約1年）
 
 ### 3.3 失敗方針
 
@@ -204,7 +204,7 @@ CPI は発表日以外は前回値が残る。備考で説明する。
 | nasdaq100 | 米国 | NASDAQ 100 | `^NDX` | must |
 | russell2000 | 米国 | ラッセル2000 | `^RUT` | next |
 | nikkei225 | 日本 | 日経平均株価 | `^N225` | must |
-| topix | 日本 | TOPIX | EODHD `TOPX.INDX`（fallback `^TOPX`, `1308.T`, `1306.T`） | must |
+| topix | 日本 | TOPIX | `^TOPX`（fallback `1308.T`, `1306.T`） | must |
 | stoxx600 | 欧州 | STOXX Europe 600 | `^STOXX` | next |
 | dax | 欧州 | DAX | `^GDAXI` | next |
 | cac40 | 欧州 | CAC40 | `^FCHI` | next |

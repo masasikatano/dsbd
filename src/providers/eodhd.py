@@ -41,7 +41,7 @@ class EodhdProvider:
         return FetchResult(ErrorCode.OK, series, resolved_symbol=sid)
 
 
-def _fetch_series(symbol: str, years: int = 2) -> pd.Series | None:
+def _fetch_series(symbol: str, years: int = 1) -> pd.Series | None:
     key = os.environ.get("EODHD_API_KEY")
     if not key:
         return None

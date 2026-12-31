@@ -66,7 +66,7 @@ def test_eodhd_provider_no_key():
     assert result.error == "eodhd_no_key"
 
 
-def test_eodhd_fetch_series_requests_two_years():
+def test_eodhd_fetch_series_requests_one_year():
     from datetime import date, timedelta
     from urllib.parse import parse_qs, urlparse
 
@@ -79,7 +79,7 @@ def test_eodhd_fetch_series_requests_two_years():
     assert s is not None
     url = mock_get.call_args.args[0]
     from_date = parse_qs(urlparse(url).query)["from"][0]
-    assert from_date == (date.today() - timedelta(days=365 * 2 + 7)).isoformat()
+    assert from_date == (date.today() - timedelta(days=365 * 1 + 7)).isoformat()
 
 
 def test_closes_extracts_close_column():
