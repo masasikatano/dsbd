@@ -100,6 +100,10 @@
     .mini { width: 120px; height: 32px; display: block; }
     .card { cursor: pointer; transition: background .15s, border-color .15s; }
     .card:hover { background: #222836; border-color: #3d7aab; }
+    .card.short-history { background: #2a2430; border-left: 3px solid var(--yellow); }
+    .card.short-history:hover { background: #332b3a; }
+    tr.short-history td { background: #2a2430 !important; }
+    tr.short-history td:first-child { border-left: 3px solid var(--yellow); }
     canvas.spark { cursor: pointer; }
     .tip {
       position: fixed;
@@ -118,7 +122,7 @@
 <body>
   <header>
     <h1>マクロ・ETF投資判断ダッシュボード</h1>
-    <p class="lede">ETF購入のタイミング・銘柄選定のため、マクロ環境と各市場の動向を一目で把握する。グラフは約2年の終値（間引き）。</p>
+    <p class="lede">ETF購入のタイミング・銘柄選定のため、マクロ環境と各市場の動向を一目で把握する。グラフは約2年の終値（間引き）。背景が茶色のカード・行は履歴が2年未満（700日未満）。</p>
     <div class="meta" id="meta">読み込み中…（表示は JST）</div>
     <div class="banner" id="banner" hidden></div>
   </header>
@@ -129,7 +133,7 @@
     function chartCard(item, large) {
       const miss = item.status !== "ok" || !(item.history && item.history.v && item.history.v.length > 1);
       const ytd = signed(item.ytd_pct);
-      return `<article class="card">
+      return `<article class="card${shortHistoryClass(item)}">
         <h3><span>${item.name}</span><span class="num ${ytd.c}">${ytd.t} YTD</span></h3>
         <div class="sub">${item.market || ""} · ${item.ticker || ""} · ${item.last_date || "—"} · ${miss ? "データなし" : fmt(item.last)}</div>
         <canvas class="spark" data-id="${item.id}" data-large="${large ? "1" : "0"}"></canvas>
@@ -151,7 +155,7 @@
            <td class="num">${fmt(item.pos_52w_pct)}</td>
            <td class="num ${d200.c}">${d200.t}</td>
            <td class="num">${fmt(item.vol_1y_pct)}</td>`;
-      return `<tr>
+      return `<tr class="${shortHistoryClass(item).trim()}">
         <td><span class="badge ${pri}">${PRI[pri] || pri}</span>${item.market || ""}</td>
         <td>${item.name || item.id}</td>
         <td><canvas class="mini spark" data-id="${item.id}"></canvas></td>
@@ -178,7 +182,7 @@
       const miss = item.status !== "ok" || !(item.history && item.history.v && item.history.v.length > 1);
       const mom = signed(item.mom_pct);
       const yoy = signed(item.yoy_pct);
-      return `<article class="card">
+      return `<article class="card${shortHistoryClass(item)}">
         <h3><span>${item.name}</span><span class="num ${yoy.c}">${yoy.t} YoY</span></h3>
         <div class="sub">${item.market || ""} · ${item.ticker || ""} · ${item.last_date || "—"} · ${miss ? "データなし" : fmt(item.last)}</div>
         <canvas class="spark" data-id="${item.id}" data-large="0"></canvas>
@@ -196,7 +200,7 @@
         ? `<td class="miss">—</td><td class="miss">—</td>`
         : `<td class="num ${mom.c}">${mom.t}</td>
            <td class="num ${yoy.c}">${yoy.t}</td>`;
-      return `<tr>
+      return `<tr class="${shortHistoryClass(item).trim()}">
         <td><span class="badge ${pri}">${PRI[pri] || pri}</span>${item.market || ""}</td>
         <td>${item.name || item.id}</td>
         <td><canvas class="mini spark" data-id="${item.id}"></canvas></td>

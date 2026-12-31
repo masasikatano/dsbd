@@ -71,6 +71,7 @@
       color: var(--fg);
     }
     .chart-wrap { position: relative; }
+    .card.short-history { background: #2a2430; border-left: 3px solid var(--yellow); }
     #chart { width: 100%; height: 360px; display: block; cursor: pointer; }
     .metrics {
       display: grid;
@@ -182,7 +183,7 @@
         : "";
 
       main.innerHTML = `
-        <div class="card chart-wrap">
+        <div class="card chart-wrap${shortHistoryClass(item)}">
           <h2>約2年の推移（間引き）</h2>
           <canvas id="chart"></canvas>
         </div>

@@ -12,6 +12,21 @@ const signed = (v) => {
   return { t, c };
 };
 
+// History shorter than this is not "about 2 years": its chart is drawn at a
+// different density/width than the other items, so highlight it.
+const SHORT_HISTORY_DAYS = 700;
+
+function isShortHistory(item) {
+  const t = (item && item.history && item.history.t) || [];
+  if (t.length < 2) return false;
+  const span = (Date.parse(t[t.length - 1]) - Date.parse(t[0])) / 86400000;
+  return Number.isFinite(span) && span < SHORT_HISTORY_DAYS;
+}
+
+function shortHistoryClass(item) {
+  return isShortHistory(item) ? " short-history" : "";
+}
+
 function vixClass(last) {
   if (last == null) return "";
   if (last < 20) return "";
