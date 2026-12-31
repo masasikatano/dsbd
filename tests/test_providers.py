@@ -28,6 +28,16 @@ def test_yahoo_provider_no_data():
     assert result.error == "yahoo_no_data"
 
 
+def test_yahoo_fetch_first_skips_single_point_series():
+    provider = YahooProvider()
+    one_point = pd.Series([3983.93], index=pd.to_datetime(["2026-12-31"]))
+    full = pd.Series(range(30), index=pd.date_range("2026-11-01", periods=30), dtype=float)
+    with patch.object(provider, "_fetch_symbol", side_effect=[one_point, full]):
+        used, series = provider._fetch_first(["000300.SS", "510300.SS"])
+    assert used == "510300.SS"
+    assert series is full
+
+
 def test_yahoo_provider_warm_cache():
     provider = YahooProvider()
     with patch.object(provider, "_fetch_many") as mock_fetch:

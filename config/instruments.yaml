@@ -148,12 +148,11 @@ instruments:
     section: s1_2
     market: 中国・本土
     name: CSI 300
-    provider: eodhd
-    eodhd_symbol: "000300.SHG"
-    symbol: "000300.SS"
+    symbol: "510300.SS"
+    symbol_fallbacks: ["159919.SZ", "000300.SS"]
     priority: advanced
     unit: 指数
-    note: EODHD 約1年分（Yahoo は日次履歴なし）
+    note: Yahoo の指数シンボルは当日1点しか返らないため 510300.SS（CSI 300 ETF）で代用（約2年分、水準はCSI 300指数と異なる）。EODHD 真指数（000300.SHG）は約1年分しか返らず近隣指標とグラフ条件が揃わないため不採用（2026-12-31）
   - id: hsi
     section: s1_2
     market: 中国・香港
@@ -165,13 +164,11 @@ instruments:
     section: s1_2
     market: 中国・香港
     name: ハンセンテック
-    provider: eodhd
-    eodhd_symbol: "HSTECH.INDX"
-    symbol: "^HSTECH"
-    symbol_fallbacks: ["HSTECH.HI", "3032.HK"]
+    symbol: "3032.HK"
+    symbol_fallbacks: ["3067.HK", "^HSTECH", "HSTECH.HI"]
     priority: advanced
     unit: 指数
-    note: EODHD 真指数を優先（約1年分）。欠測時は Yahoo 経由で 3032.HK で代用（代用時の水準は指数と異なる）
+    note: Yahoo の指数シンボルが取得できないため 3032.HK（ハンセンテック ETF）で代用（約2年分、水準はハンセンテック指数と異なる）。EODHD 真指数（HSTECH.INDX）は約1年分しか返らず近隣指標とグラフ条件が揃わないため不採用（2026-12-31）
   - id: bovespa
     section: s1_2
     market: ブラジル
@@ -190,12 +187,11 @@ instruments:
     section: s1_2
     market: ベトナム
     name: VN-Index
-    provider: eodhd
-    eodhd_symbol: "VNINDEX.INDX"
-    symbol: "^VNINDEX.VN"
+    symbol: "E1VFVN30.VN"
+    symbol_fallbacks: ["VNM", "^VNINDEX.VN"]
     priority: advanced
     unit: 指数
-    note: EODHD 約1年分（Yahoo は日次履歴なし）
+    note: Yahoo の指数シンボルは当日1点しか返らないため E1VFVN30.VN（VN30 ETF）で代用（約2年分、連動対象はVN30指数でVN-Indexとは異なる）。EODHD 真指数（VNINDEX.INDX）は約1年分しか返らず近隣指標とグラフ条件が揃わないため不採用（2026-12-31）
   - id: jci
     section: s1_2
     market: インドネシア

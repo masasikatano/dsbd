@@ -12,6 +12,11 @@ from src.providers.base import ErrorCode, FetchResult
 
 log = logging.getLogger(__name__)
 
+# Yahoo returns a single same-day point (no daily history) for some index
+# symbols such as 000300.SS / ^VNINDEX.VN / CNH=X. Treat series shorter
+# than this as no data so symbol fallbacks can resolve instead.
+MIN_SERIES_POINTS = 20
+
 
 def _closes(hist: pd.DataFrame) -> pd.Series | None:
     if hist is None or hist.empty:
@@ -53,10 +58,10 @@ class YahooProvider:
         for sym in symbols:
             if not sym:
                 continue
-            if sym in self._cache:
+            if sym in self._cache and len(self._cache[sym]) >= MIN_SERIES_POINTS:
                 return sym, self._cache[sym]
             series = self._fetch_symbol(sym, years=years)
-            if series is not None:
+            if series is not None and len(series) >= MIN_SERIES_POINTS:
                 self._cache[sym] = series
                 return sym, series
             log.info("no data for %s", sym)
@@ -99,14 +104,14 @@ class YahooProvider:
             log.warning("batch download failed: %s", e)
             for s in symbols:
                 series = self._fetch_symbol(s, years=years)
-                if series is not None:
+                if series is not None and len(series) >= MIN_SERIES_POINTS:
                     out[s] = series
             return out
         if hist is None or hist.empty:
             return out
         if len(symbols) == 1:
             series = _closes(hist)
-            if series is not None:
+            if series is not None and len(series) >= MIN_SERIES_POINTS:
                 out[symbols[0]] = series
             return out
         for s in symbols:
@@ -118,7 +123,7 @@ class YahooProvider:
             except Exception:
                 continue
             series = _closes(sub)
-            if series is not None:
+            if series is not None and len(series) >= MIN_SERIES_POINTS:
                 out[s] = series
         return out
 

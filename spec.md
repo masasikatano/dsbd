@@ -87,7 +87,7 @@ Pages 用デプロイ Action は使わない。`GITHUB_TOKEN` に `contents: wri
 |----------|------|
 | `yahoo` | 主戦。`symbol` と任意の `symbol_fallbacks` |
 | `fred` | TIPS 10年、HY-OAS、米 CPI / コア CPI。キー無しは missing |
-| `eodhd` | CSI 300、VN-Index、USD/CNH（Yahoo が日次履歴を返さない） |
+| `eodhd` | USD/CNH（Yahoo が日次履歴を返さない） |
 | `official` | 日独英 10 年、日本 CPI、ISM製造業 PMI（HTML表）、日銀短観（時系列API） |
 | `derived` | `us_2s10s` / `us_10s30s`。依存先 missing なら自身も missing |
 
@@ -221,12 +221,12 @@ CPI は発表日以外は前回値が残る。備考で説明する。
 | msci_em | グローバル | MSCI EM | `^MSCIEF`（fallback `EEM`） |
 | nifty50 | インド | Nifty 50 | `^NSEI` |
 | sse | 中国・本土 | 上海総合 | `000001.SS` |
-| csi300 | 中国・本土 | CSI 300 | EODHD `000300.SHG` |
+| csi300 | 中国・本土 | CSI 300 | `510300.SS`（fallback `159919.SZ`, `000300.SS`。ETF 代用） |
 | hsi | 中国・香港 | ハンセン | `^HSI` |
-| hstech | 中国・香港 | ハンセンテック | `^HSTECH`（fallback `HSTECH.HI`, `3032.HK`。ETF 代用時は note） |
+| hstech | 中国・香港 | ハンセンテック | `3032.HK`（fallback `3067.HK`, `^HSTECH`, `HSTECH.HI`。ETF 代用） |
 | bovespa | ブラジル | Bovespa | `^BVSP` |
 | ipc | メキシコ | IPC | `^MXX` |
-| vnindex | ベトナム | VN-Index | EODHD `VNINDEX.INDX` |
+| vnindex | ベトナム | VN-Index | `E1VFVN30.VN`（fallback `VNM`, `^VNINDEX.VN`。VN30 ETF 代用） |
 | jci | インドネシア | JCI | `^JKSE` |
 
 SENSEX は出さない。
